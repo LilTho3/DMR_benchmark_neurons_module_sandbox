@@ -121,7 +121,7 @@ format_methylasso <- function(raw_data, conditions, output_file) {
         # add columns needed for methylasso
         df[, m_percentage := m_proportion*100]
         df[, not_mc_count := total - mc_count]
-        df[, cpg_end := pos + 1]
+        df[, cpg_end := pos] #pos + 1 originally 
 
         # select needed columns in order
         df <- df[, .(chr, pos, cpg_end, m_percentage, mc_count, not_mc_count)]
